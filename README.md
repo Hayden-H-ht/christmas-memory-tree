@@ -4,6 +4,10 @@
 
 [制作圣诞树](https://hayden-h-ht.github.io/christmas-memory-tree/) · [看看收礼效果](https://hayden-h-ht.github.io/christmas-memory-tree/gift.html)
 
+![打开制作页](share-qr.png)
+
+扫码打开制作页，或直接复制上面的链接。
+
 ## 制作和送出
 
 1. 打开制作页，点击右上角「定制礼物」，写下收礼人的名字和祝福，最多可以放 12 张照片。留空就会使用冬日样片。
