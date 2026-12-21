@@ -172,13 +172,14 @@ body.focus #dedication{opacity:0}
 #shareLink svg{width:17px;height:17px}
 @media(max-width:480px){#backToEditor{gap:3px;padding:0 9px}#backToEditor svg{width:15px}}
 @media(max-aspect-ratio:1/1){
- .mark span{max-width:none}
+ .mark span{max-width:calc(100vw - 205px);display:block;text-overflow:ellipsis}
  .mark .longName{font-size:clamp(12px,3.9vw,17px);letter-spacing:1px}
 }
 @media(max-width:480px){
  header:has(#backToEditor:not([hidden])) .mark:has(.longName) svg{display:none}
  header:has(.longName) #backToEditor svg{display:none}
- .mark .longName{font-size:clamp(12px,3.6vw,16px);letter-spacing:.5px}
+ .mark span{max-width:calc(100vw - 205px)}
+ .mark .longName{font-size:clamp(11px,3.6vw,16px);letter-spacing:.5px}
 }
 @media(max-width:364px){
  header:has(.longName) #backToEditor .extra{display:none}
