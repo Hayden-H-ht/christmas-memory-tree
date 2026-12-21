@@ -1609,7 +1609,7 @@ async function cameraChoices(ticket,videoTrack){
 }
 async function toggleHands(device){
   if(loading||running){stopHands();return}
-  if(!window.isSecureContext){
+  if(location.protocol==='file:'||!window.isSecureContext){
     handStatus('请用手机链接','下载的 HTML 可以看照片，但手机摄像头需要 HTTPS。点击右上角「手机链接」打开后再开启手势。')
     return
   }
