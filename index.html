@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#031113">
+<meta name="gift-share-base" content="https://hayden-h-ht.github.io/christmas-memory-tree/gift.html">
 <meta name="description" content="选照片、写祝福，送一棵可以用手势旋转的圣诞记忆树。照片只在你的设备上处理。">
 <meta property="og:title" content="圣诞记忆树 · Merry Christmas">
 <meta property="og:description" content="选照片、写祝福，送一棵可以用手势旋转的圣诞记忆树。照片只在你的设备上处理。">
@@ -167,6 +168,8 @@ body.focus #dedication{opacity:0}
 @media(max-aspect-ratio:1/1) and (max-height:600px){#dedication{top:53px}h1{font-size:5.5vh}#tip{display:none}}
 @media(max-width:362px){#giftButtons svg{display:none}#guide select{font-size:12px;padding:6px 4px}#guide .tuning{gap:4px;font-size:13px}}
 #backToEditor span{display:inline}#backToEditor{width:auto;padding:0 11px}
+#shareLink{width:auto;padding:0 12px;letter-spacing:1px}
+#shareLink svg{width:17px;height:17px}
 @media(max-width:480px){#backToEditor{gap:3px;padding:0 9px}#backToEditor svg{width:15px}}
 @media(max-aspect-ratio:1/1){
  .mark span{max-width:none}
@@ -206,6 +209,7 @@ body.focus #dedication{opacity:0}
 <symbol id="plus" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8M18.5 2v6M15.5 5h6M3 17l5-5 4 4 4-4 5 5"/><circle cx="9" cy="8.5" r="1.5"/></symbol>
 <symbol id="present" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13m0-13C9 8 5 8 5 5a2.5 2.5 0 0 1 5-1c1 1.3 2 4 2 4s1-2.7 2-4a2.5 2.5 0 0 1 5 1c0 3-4 3-7 3Z"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 13.8 8.7 15a3.6 3.6 0 0 1-5.1-5.1l3.3-3.3A3.6 3.6 0 0 1 12 6m2 4.2L15.3 9a3.6 3.6 0 0 1 5.1 5.1l-3.3 3.3A3.6 3.6 0 0 1 12 18m-3-6h6"/></symbol>
 <symbol id="note" viewBox="0 0 24 24"><path d="M9 17.5V5l11-2v12.5M9 8l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></symbol>
 <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
 <symbol id="sparkle" viewBox="0 0 24 24"><path d="M10 4c0 6-2 9-8 9 6 0 8 3 8 9 0-6 2-9 8-9-6 0-8-3-8-9ZM18 2v6m-3-3h6m-2 12v4m-2-2h4"/></symbol>
@@ -226,6 +230,7 @@ body.focus #dedication{opacity:0}
 <div class="mark"><svg><use href="#snow"/></svg><span id="markText">圣诞记忆树</span></div>
 <nav><button id="add" class="soft" aria-label="定制礼物" title="定制礼物" hidden><svg><use href="#present"/></svg><span>定制礼物</span></button>
 <button id="backToEditor" class="soft" aria-label="返回制作" title="返回制作" hidden><svg style="transform:rotate(180deg)"><use href="#arr"/></svg><span>返回<span class="extra">制作</span></span></button>
+<button id="shareLink" class="soft" aria-label="复制手机链接" title="把手机链接发给对方" hidden><svg><use href="#link"/></svg><span>手机链接</span></button>
 <button id="sound" aria-label="播放音乐" title="播放音乐" class="round"><svg><use href="#note"/></svg></button>
 <button id="screen" aria-label="全屏" title="全屏" class="round"><svg><use href="#full"/></svg></button></nav>
 </header>
@@ -275,7 +280,7 @@ body.focus #dedication{opacity:0}
 <div id="album"></div>
 <div id="localActions"><button id="pick"><svg><use href="#plus"/></svg>添加照片</button><button id="restore" hidden>清空照片</button></div>
 <p id="albumInfo"></p>
-<p id="giftNote">把下载的 HTML 文件发给对方，用浏览器打开即可。</p>
+<p id="giftNote">手机送礼建议点完成后的「手机链接」，对方打开链接后照片和摄像头手势都能正常使用。下载的 HTML 适合电脑或离线查看。</p>
 </div>
 <div role="status" id="report"></div>
 <div id="giftButtons">
@@ -1346,8 +1351,8 @@ async function createTracker(assets){
         worker.onerror=e=>{clearTimeout(timer);reject(new Error(e.message||'Worker failed'))}
         worker.postMessage(data,bytes)
       })
-      await exchange({init:assets},[],7000)
-      return {detect:frame=>exchange(frame,[frame.data.buffer],4000),
+      await exchange({init:assets},[],30000)
+      return {detect:frame=>exchange(frame,[frame.data.buffer],10000),
         reset:()=>worker.postMessage({reset:true}),close:()=>worker.terminate()}
     }catch(err){if(worker)worker.terminate();console.warn('使用主线程识别',err)}
     finally{if(url)URL.revokeObjectURL(url)}
@@ -1603,8 +1608,12 @@ async function cameraChoices(ticket,videoTrack){
 }
 async function toggleHands(device){
   if(loading||running){stopHands();return}
+  if(!window.isSecureContext){
+    handStatus('请用手机链接','下载的 HTML 可以看照片，但手机摄像头需要 HTTPS。点击右上角「手机链接」打开后再开启手势。')
+    return
+  }
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    handStatus('无法用相机','请在 Edge 或 Chrome 中直接打开完整网页，文件预览窗口可能不支持摄像头。')
+    handStatus('无法用相机','请用 Chrome 或 Edge 打开 HTTPS 手机链接，并允许摄像头权限。')
     return
   }
   const ticket=++cameraRequest;loading=true
@@ -1621,7 +1630,8 @@ async function toggleHands(device){
     const track=stream.getVideoTracks()[0]
     track.onended=()=>{if(ticket===cameraRequest){stopHands();handStatus('点击重试','摄像头已断开，请检查连接。')}}
     stage='video'
-    const v=$('feed');v.muted=true;v.playsInline=true;v.hidden=false
+    const v=$('feed');v.muted=true;v.playsInline=true;v.autoplay=true
+    v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.hidden=false
     $('camera').classList.add('active');$('camera').title='关闭摄像头';$('camera').setAttribute('aria-label','关闭手势')
     renderHand(null)
     v.srcObject=input
@@ -1653,8 +1663,8 @@ async function toggleHands(device){
     }[e.name]
     const message={camera:reason||'无法打开摄像头，请检查设备和系统权限。',
       video:'摄像头无法播放，请退出其他视频应用后重试。',
-      assets:'手势资源加载失败，请检查网络后重试。',
-      model:'无法启动离线模型，请用新版 Edge 或 Chrome 打开「圣诞记忆树.html」。'}[stage]
+      assets:'手势模型还在加载，请保持页面打开并重试。',
+      model:'手机性能不足以快速启动模型，请关闭其他页面后重试。'}[stage]
     handStatus('点击重试',message)
     console.warn(stage,e)
   }
@@ -1665,13 +1675,27 @@ if(typeof module!=='undefined')module.exports={pose,GestureGate,photoUnderHand,f
 'use strict'
 const $=id=>document.getElementById(id)
 const assetMarker='<!'+'-- tree-assets --'+'>'
+function decodeGiftHash(){
+  const match=location.hash.match(/(?:^#|&)gift=([^&]+)/)
+  if(!match)return null
+  try{
+    const encoded=match[1].replace(/-/g,'+').replace(/_/g,'/')
+    const binary=atob(encoded+'='.repeat((4-encoded.length%4)%4))
+    const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0))
+    const gift=JSON.parse(new TextDecoder().decode(bytes))
+    if(!gift||!Array.isArray(gift.photos)||gift.photos.some(src=>typeof src!=='string'||!src.startsWith('data:image/')))return null
+    return {mode:'gift',to:String(gift.to||''),wish:String(gift.wish||''),photos:gift.photos,share:location.href}
+  }catch(error){console.warn('无法读取手机礼物链接',error);return null}
+}
 const initial=JSON.parse($('initial').textContent)
+const shared=decodeGiftHash()
+const loaded=shared||initial
 // Capture the unmodified page before rendering anything personal. Exclude
 // the entire input gift, even when exporting from another offline gift.
 const shell=('<!doctype html>\n'+document.documentElement.outerHTML.split(assetMarker)[0]
   .replace(/<\/body>\s*<\/html>\s*$/i,'')).split($('initial').outerHTML)
-const isTemplate=initial.mode==='template'
-const sourceGift={to:initial.to||'',wish:initial.wish,photos:[]}
+const isTemplate=loaded.mode==='template'
+const sourceGift={to:loaded.to||'',wish:loaded.wish,photos:[],share:loaded.share||''}
 let currentGift=sourceGift,preview=null
 const createCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 const scene=new SnowGlobe($('world'),createCanvas)
@@ -1685,6 +1709,48 @@ function transition(key,target,value,ms){
   transitions[key]={from:state[key],start:performance.now(),ms}
 }
 let samples=[],draft=[],timer,lastFrame=0,worked=0,drag=null,coast=0,stillUntil=0,ready=false
+let currentShareUrl=sourceGift.share||''
+const shareBase=document.querySelector('meta[name="gift-share-base"]')?.content||
+  (location.origin==='null'?'':location.origin+location.pathname.replace(/\/[^/]*$/,'/'))
+function base64Url(bytes){
+  let binary=''
+  for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000))
+  return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+}
+function sharePhoto(photo){
+  if(!photo?.image)return photo?.src||''
+  const max=720,scale=Math.min(1,max/Math.max(photo.image.width,photo.image.height))
+  const c=createCanvas(Math.max(1,Math.round(photo.image.width*scale)),Math.max(1,Math.round(photo.image.height*scale)))
+  const g=c.getContext('2d');g.fillStyle='#fff8ea';g.fillRect(0,0,c.width,c.height)
+  g.drawImage(photo.image,0,0,c.width,c.height)
+  return c.toDataURL('image/jpeg',.72)
+}
+function shareUrlFor(gift){
+  if(!shareBase)return ''
+  const data=JSON.stringify({to:gift.to||'',wish:gift.wish||'',photos:(gift.photos||[]).map(sharePhoto)})
+  const encoded=base64Url(new TextEncoder().encode(data))
+  return shareBase+'#gift='+encoded
+}
+async function sendOrCopyShareUrl(){
+  const gift=currentGift
+  const url=currentShareUrl||shareUrlFor(gift)
+  if(!url){notify('请先预览或下载一份礼物。');return}
+  currentShareUrl=url
+  try{
+    if(navigator.share){
+      await navigator.share({title:gift.to?'送给'+gift.to+'的圣诞记忆树':'圣诞记忆树',text:'打开这份圣诞礼物',url})
+      notify('手机分享面板已打开。')
+    }else if(navigator.clipboard?.writeText){
+      await navigator.clipboard.writeText(url);notify('手机链接已复制，发给对方即可。')
+    }else{
+      const input=document.createElement('input');input.value=url;input.setAttribute('readonly','')
+      input.style.cssText='position:fixed;opacity:0';document.body.append(input);input.select()
+      document.execCommand('copy');input.remove();notify('手机链接已复制，发给对方即可。')
+    }
+  }catch(error){
+    if(error?.name!=='AbortError')notify('请复制地址栏中的手机链接发给对方。')
+  }
+}
 function notify(msg){
   clearTimeout(timer);$('toast').textContent=msg;$('toast').hidden=false
   timer=setTimeout(()=>$('toast').hidden=true,3800)
@@ -1910,6 +1976,7 @@ function showGiftControls(){
   const making=isTemplate&&currentGift===sourceGift&&!preview
   $('add').hidden=!making
   $('backToEditor').hidden=!preview
+  $('shareLink').hidden=isTemplate&&!currentShareUrl&&!preview&&currentGift===sourceGift
   $('giving').hidden=making||!!preview
   $('newGift').querySelector('span').textContent=currentGift===sourceGift?'我也想送一棵':'再送一棵'
   $('original').hidden=currentGift===sourceGift
@@ -1956,6 +2023,7 @@ function openEditor(){
   $('albumDialog').querySelector('.dialogBody').scrollTop=0
 }
 $('add').onclick=$('newGift').onclick=$('backToEditor').onclick=openEditor
+$('shareLink').onclick=sendOrCopyShareUrl
 $('albumDialog').onclose=()=>{
   if($('albumDialog').open)return
   draft=[]
@@ -2028,6 +2096,7 @@ $('save').onclick=async()=>{
     link.href=url;link.download=name?'送给'+name+'的圣诞记忆树.html':'送你一棵圣诞记忆树.html'
     link.click()
     currentGift=gift
+    currentShareUrl=''
     $('albumDialog').close()
     setAlbum()
     notify('礼物已生成，把下载的 HTML 文件发给对方即可。')
@@ -2044,12 +2113,13 @@ async function loadAlbum(){
     console.warn(err)
     if(!initial.photos.length)notify('样片载入失败，仍可旋转圣诞树。')
   }
-  if(initial.photos.length){
-    const pictures=await Promise.all(initial.photos.map(async src=>{
+  const incoming=loaded.photos||[]
+  if(incoming.length){
+    const pictures=await Promise.all(incoming.map(async src=>{
       try{return {image:await loadPicture(src),src}}catch{return null}
     }))
     sourceGift.photos=pictures.filter(Boolean)
-    if(sourceGift.photos.length!==initial.photos.length)notify('部分照片未能载入，请检查礼物文件是否完整。')
+    if(sourceGift.photos.length!==incoming.length)notify('部分照片未能载入，请检查礼物文件或手机链接是否完整。')
   }
   if(!preview&&currentGift===sourceGift)setAlbum()
 }
