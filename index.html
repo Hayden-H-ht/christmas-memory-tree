@@ -1735,6 +1735,10 @@ async function sendOrCopyShareUrl(){
   const gift=preview||currentGift
   const url=currentShareUrl||shareUrlFor(gift)
   if(!url){notify('请先预览或下载一份礼物。');return}
+  if(url.length>1_800_000){
+    notify('照片太多，手机链接过大。请减少照片后再分享，或发送下载的 HTML 文件。')
+    return
+  }
   currentShareUrl=url
   try{
     if(navigator.share){
