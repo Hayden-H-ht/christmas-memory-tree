@@ -1734,7 +1734,7 @@ function shareUrlFor(gift){
   return shareBase+'#gift='+encoded
 }
 function giftFileName(gift){
-  const name=(gift.to||'').replace(/[\/:*?"<>| -‪-‮⁦-⁩]/g,'').trim()
+  const name=(gift.to||'').replace(/[\/:*?"<>|]/g,'').trim()
   return name?'送给'+name+'的圣诞记忆树.html':'送你一棵圣诞记忆树.html'
 }
 function giftFile(gift){
