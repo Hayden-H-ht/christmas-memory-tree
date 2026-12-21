@@ -1732,7 +1732,7 @@ function shareUrlFor(gift){
   return shareBase+'#gift='+encoded
 }
 async function sendOrCopyShareUrl(){
-  const gift=currentGift
+  const gift=preview||currentGift
   const url=currentShareUrl||shareUrlFor(gift)
   if(!url){notify('请先预览或下载一份礼物。');return}
   currentShareUrl=url
